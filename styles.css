@@ -1,0 +1,320 @@
+:root {
+
+    --cream: #F0F4F8;       /* page background */
+    --warm-white: #D9E4EE;  /* card / section background */
+    --blush: #B8CCE0;       /* subtle borders, dividers */
+    --terracotta: #c4856a;  /* buttons, tags, links, accents */
+    --sage: #7FA8C9;        /* hover states, soft accents */
+    --charcoal: #0F2033;    /* headings, body text */
+    --mid: #4A6E8A;         /* muted text, secondary labels */
+
+     /* --cream: #f4f7f0;
+    --warm-white: #f5f2ec;
+    --blush: #cfc7c0;
+    --terracotta: #c4856a;
+    --sage: #8a9e8c;
+    --charcoal: #2d2926;
+    --mid: #6b6057;  */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background:#f0f4f8;
+    color: var(--charcoal);
+    font-family: 'DM Sans', sans-serif #0f2033;
+    font-weight: 500;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  header {
+    padding: 80px 60px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid #7fa8c9;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+  }
+
+  .name-block h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.8rem, 5vw, 4.5rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--charcoal);
+  }
+
+  .name-block h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .name-block p {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+
+  .header-right {
+    text-align: right;
+    font-size: 1.5rem;
+    color: var(--mid);
+    line-height: 1.8;
+  }
+
+  .header-right a {
+    color: var(--terracotta);
+    text-decoration: none;
+  }
+
+  /* Intro */
+  .intro {
+    padding: 60px 60px 40px;
+    max-width: 780px;
+  }
+
+  .intro p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--mid);
+  }
+
+  /* Section label */
+  .section-label {
+    padding: 0 60px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* .section-label span {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--light);
+  } */
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--blush);
+  }
+
+  /* Projects grid */
+  .projects {
+    padding: 0 60px 80px;
+    display: grid;
+    gap: 60px;
+  }
+
+  .project-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 40px;
+    background: #d9e4ee;
+    border-radius: 4px;
+    border: 1px solid var(--blush);
+    transition: box-shadow 0.3s ease;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .project-card:hover {
+    box-shadow: 0 12px 40px rgba(196,133,106,0.12);
+  }
+
+  .project-card.reverse {
+    direction: rtl;
+  }
+  .project-card.reverse > * {
+    direction: ltr;
+  }
+
+  .project-card.wide {
+    grid-template-columns: 1fr;
+  }
+
+  .project-image {
+
+    width: 520px;
+    min-width: 420px;
+    border-radius: 12px;
+    overflow: hidden;
+
+
+
+    /* border-radius: 3px;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    background: var(--blush); */
+  }
+
+  .project-image img {
+    width:100%;
+    height:auto;
+    border-radius: 12px;
+    display: block;
+
+
+
+    /* width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease; */
+  }
+
+  .project-card:hover .project-image img {
+    transform: scale(1.01);
+  }
+
+  .project-image.portrait {
+    aspect-ratio: 5/5;
+  }
+
+  .project-image.brochure-pair {
+    width: 100%;
+    aspect-ratio: 2/1;
+    overflow: hidden;
+
+     /* width: 100%;
+    max-width: 500px;
+    height: auto;
+    background: transparent;
+    border-radius: 12px;
+    overflow:hidden;  */
+  }
+
+  .project-image.brochure-pair img {     
+     width: 100%;
+     height: auto;
+     border-radius: 12px;;
+     display: block;
+
+  }
+
+  .project-image.logo {
+    aspect-ratio: 1/1;
+    width: 240px;
+    min-width: 200px;
+  }
+
+  .project-image.logo img {
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+    display: block;
+    aspect-ratio: 1/1;
+  }
+
+
+  .project-meta {
+    padding: 8px 0;
+  }
+
+  .project-number {
+    font-size: 0.90rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #2d2926;
+    margin-bottom: 12px;
+  }
+
+  .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    color: var(--charcoal);
+  }
+
+  .project-desc {
+    font-size: 1.2rem;
+    line-height: 1.75;
+    color: var(--mid);
+    margin-bottom: 20px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 0.72rem;
+    color:#0f2033;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid var(--blush);
+    border-radius: 20px;
+    background: #2d5f8a;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--blush);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 0.82rem;
+    color: var(--light);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  footer .cta {
+    font-size: 0.92rem;
+    letter-spacing: 0.12em;
+    color: var(--terracotta);
+    text-decoration: none;
+    border-bottom: 1px solid var(--terracotta);
+    padding-bottom: 2px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .project-card:nth-child(1) { animation-delay: 0.1s; }
+  .project-card:nth-child(2) { animation-delay: 0.2s; }
+  .project-card:nth-child(3) { animation-delay: 0.3s; }
+
+  @media (max-width: 768px) {
+    header, .intro, .section-label, .projects, footer {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    .project-card {
+      grid-template-columns: 1fr;
+      direction: ltr !important;
+    }
+    .project-card.reverse {
+      direction: ltr;
+    }
+  }
